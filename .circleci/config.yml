@@ -98,10 +98,10 @@ jobs:
       - *save-dependencies-cache
 
       - run:
-          name: Run Mypy
+          name: Run Mypy and CLI help smoke test
           command: |
             source venv/bin/activate
-            ./script/typing/check
+            ./script/typing/check && srcomp-mixtape --help | grep -F 'Command to run.'
 
 workflows:
   version: 2.1
