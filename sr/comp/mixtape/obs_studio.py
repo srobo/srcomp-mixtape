@@ -95,3 +95,7 @@ class OBSStudioController:
     def transition_scene(self, scene_name: str) -> None:
         with self.websocket as websocket:
             websocket.call(requests.SetCurrentScene(scene_name))
+
+    def save_replay_buffer(self) -> None:
+        with self.websocket as websocket:
+            websocket.call(requests.SaveReplayBuffer())

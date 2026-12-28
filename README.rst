@@ -86,5 +86,12 @@ Or:
 -  ``obs_scene`` is the scene name to transistion to.
     The scene being transitioned to needs "Transition Override > Fade" selected so there is a fade.
 
+Or:
+
+-  ``obs_replay_buffer`` triggers OBS Studio to save the current contents of its
+   replay buffer (the same as the "Save Replay Buffer" hotkey). The replay buffer
+   must already be running in OBS Studio; its value is ignored, so any value
+   (e.g. ``true``) can be used.
+
 .. |Build Status| image:: https://circleci.com/gh/srobo/srcomp-mixtape.svg?style=svg
    :target: https://circleci.com/gh/srobo/srcomp-mixtape

@@ -105,6 +105,23 @@ class Mixtape:
 
         return action, name
 
+    def get_save_replay_buffer_action(
+        self,
+        track: Any,
+        current_offset: Callable[[], float],
+    ) -> Tuple[Action, str]:
+        if self.obs_studio_controller is None:
+            raise ValueError("Need a obs_studio_controller to save the replay buffer")
+        controller = self.obs_studio_controller
+
+        name = 'OBSStudio(replay_buffer)'
+
+        def action() -> None:
+            logging.info(f"Running {name}")
+            controller.save_replay_buffer()
+
+        return action, name
+
     def play_track(
         self,
         filename: str,
@@ -198,6 +215,8 @@ class Mixtape:
                 action, name = self.get_play_video_action(track, current_offset, num)
             elif 'obs_scene' in track:
                 action, name = self.get_transition_scene_action(track, current_offset)
+            elif 'obs_replay_buffer' in track:
+                action, name = self.get_save_replay_buffer_action(track, current_offset)
             else:
                 raise ValueError(f"Unknown track type at index {idx} start:{track['start']}")
 

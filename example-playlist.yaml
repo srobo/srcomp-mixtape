@@ -32,6 +32,9 @@ all:
   - start: 120
     filename: match-end.wav
     output_device: alsa
+  # Save OBS Studio's replay buffer at the end of the match
+  - start: 120
+    obs_replay_buffer: true
 tracks:
   0:  # run a special lighting cue for the first match
     - start: -5
